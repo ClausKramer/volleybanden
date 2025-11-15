@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corn Hole Ranking System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌽 Corn Hole Tournament Ranking</h1>
+            <nav>
+                <button class="nav-btn active" data-page="rankings">Rankings</button>
+                <button class="nav-btn" data-page="report-game">Report Game</button>
+                <button class="nav-btn" data-page="players">Players</button>
+                <button class="nav-btn" data-page="history">Game History</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Rankings Page -->
+            <div id="rankings-page" class="page active">
+                <h2>Individual Rankings</h2>
+                <div class="stats-summary">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Players</span>
+                        <span class="stat-value" id="total-players">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Games Played</span>
+                        <span class="stat-value" id="total-games">0</span>
+                    </div>
+                </div>
+                <div class="rankings-container">
+                    <table class="rankings-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Player</th>
+                                <th>Rating</th>
+                                <th>Games</th>
+                                <th>Wins</th>
+                                <th>Losses</th>
+                                <th>Win %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankings-body">
+                            <tr>
+                                <td colspan="7" class="empty-state">No players yet. Add players to get started!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Report Game Page -->
+            <div id="report-game-page" class="page">
+                <h2>Report Game Result</h2>
+                <form id="game-form">
+                    <div class="form-section">
+                        <h3>Team 1 (Winners)</h3>
+                        <div class="form-group">
+                            <label for="team1-player1">Player 1:</label>
+                            <select id="team1-player1" required>
+                                <option value="">Select player...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="team1-player2">Player 2:</label>
+                            <select id="team1-player2" required>
+                                <option value="">Select player...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="team1-score">Score:</label>
+                            <input type="number" id="team1-score" min="0" required>
+                        </div>
+                    </div>
+
+                    <div class="vs-divider">VS</div>
+
+                    <div class="form-section">
+                        <h3>Team 2 (Losers)</h3>
+                        <div class="form-group">
+                            <label for="team2-player1">Player 1:</label>
+                            <select id="team2-player1" required>
+                                <option value="">Select player...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="team2-player2">Player 2:</label>
+                            <select id="team2-player2" required>
+                                <option value="">Select player...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="team2-score">Score:</label>
+                            <input type="number" id="team2-score" min="0" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit Game Result</button>
+                </form>
+            </div>
+
+            <!-- Players Page -->
+            <div id="players-page" class="page">
+                <h2>Manage Players</h2>
+                <div class="add-player-section">
+                    <h3>Add New Player</h3>
+                    <form id="add-player-form">
+                        <div class="form-group inline">
+                            <input type="text" id="player-name" placeholder="Player name" required>
+                            <button type="submit" class="btn btn-primary">Add Player</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="players-list">
+                    <h3>All Players</h3>
+                    <div id="players-container">
+                        <p class="empty-state">No players added yet.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game History Page -->
+            <div id="history-page" class="page">
+                <h2>Game History</h2>
+                <div id="history-container">
+                    <p class="empty-state">No games recorded yet.</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Corn Hole Ranking System &copy; 2025</p>
+            <button id="export-data" class="btn btn-secondary">Export Data</button>
+            <button id="import-data" class="btn btn-secondary">Import Data</button>
+            <input type="file" id="import-file" accept=".json" style="display: none;">
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

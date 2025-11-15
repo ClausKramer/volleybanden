@@ -1,0 +1,25 @@
+# Node modules (if you add any build tools later)
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Azure deployment files (auto-generated)
+.azure/
+
+# Backup files
+*.bak
+*.tmp
+
+# Logs
+*.log
+npm-debug.log*
